@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-kenkyusha-v1",
+  "ontologyApiName": "networkAwaiAppKenkyusha",
+  "ontologySha256": "bf20719486d2f965a3d914c2644f9670a8f7c2c0ea51522bdebe46ec007c0d0a",
+  "ontologyMetadataSha256": "49e5425c457a4112f4e1446ca89741b9ef32fef534a0c898e1f6c89f60f17108",
+  "sdkTreeSha256": "0babad7bc4c4d39cdcfa8e9fd566f2a21b3a777ee3ebd0f38b0f049364568d9e",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "bad7557b7f027002b1a98882f9190e7b485d996456689486e559447d63a6d494"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "069c2c2d8e0ef2d819dbf682a10251abab0becc1fa6841f6d8ace314ce34a378"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "753ed5d1354e7762db135d97717311944ed4e4d4ff83b2a794476320913bfb92"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceResearchLoop.ts",
+      "sha256": "d3b78c0e5298cc574a5837a0014216be5d5b58ab1b53220fe3786579c4260031"
+    },
+    {
+      "path": "sdk/ontology/actions/confirmFundingObservation.ts",
+      "sha256": "09ef313e730883ee9bca94adca11636aae3c9b3a09588427983336636cd5deb9"
+    },
+    {
+      "path": "sdk/ontology/actions/processEventObservation.ts",
+      "sha256": "0b1b915f04cb7139124c51ae71ef213d7161efeeadd0094e481a90b124d58997"
+    },
+    {
+      "path": "sdk/ontology/actions/publishEvidenceArtifact.ts",
+      "sha256": "fee0b613cd5e409f60080c00e3be941aab1157bb5c388e6dbcc91d512d19000a"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyImpactClaim.ts",
+      "sha256": "36e7488b2a50426e002003885d56242a234c14e0d9e87e97bab12db8c51a5f3b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "2307dc08ec1681b421ca3dc3f8321f6bbf0833bee828aebbfaf977c4350b6c4f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b82609f2d86363db184f13684eda9b594bbfc76a846595175ee1a0c9938e5d9d"
+    },
+    {
+      "path": "sdk/ontology/objects/CoverageObservation.ts",
+      "sha256": "0fba6996dcae7093be4b0262ab1e291ebfae0c857f49c6a87ceb757a6210e6a9"
+    },
+    {
+      "path": "sdk/ontology/objects/EventObservation.ts",
+      "sha256": "1d06ba69fea2759f41f116c798150b4b0bbb8c5a87dfc74d9367dadb026f1551"
+    },
+    {
+      "path": "sdk/ontology/objects/EvidenceArtifact.ts",
+      "sha256": "1e9da4e6e52499a34b2af70e386d23044062d9c80a29d1489667cf55a3d47eb1"
+    },
+    {
+      "path": "sdk/ontology/objects/FundingObservation.ts",
+      "sha256": "62b9958bd38ed6e97449088dc781766bcce69c3ce1e48a2bc7124237ef125ebf"
+    },
+    {
+      "path": "sdk/ontology/objects/ImpactClaim.ts",
+      "sha256": "6501c0aa19bd7ced914c531f6f7cc9656d8284735e70567b52cf2e689145efa1"
+    },
+    {
+      "path": "sdk/ontology/objects/ResearchWork.ts",
+      "sha256": "b351dfe21671afbc256e956fc9bdcb4ecf0d4758a773234cb422240b6218cfc7"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
