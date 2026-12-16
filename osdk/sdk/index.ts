@@ -15,7 +15,9 @@ export {
   EventObservation,
   EvidenceArtifact,
   FundingObservation,
+  RepositoryAnchor,
   ImpactClaim,
+  SekaiShushuDomain,
   ResearchWork,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

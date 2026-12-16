@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for network-awai/app-kenkyusha
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.kenkyusharesearchevidence.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-kenkyusha")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 11699)
+    (:md/sha256 "2a76299ba9341ee3c5694f4496c9680c156c6fd7cfb04ce67c6e429507422986"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/kenkyusha-evidence-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 2997)
+    (:md/sha256 "11e356d1a8f892c88446f39f92f119669e6ac0bbfa43197b8cb175ea967e06d9"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "impact-claim/README.md")
+    (:md/role :readme)
+    (:md/bytes 3142)
+    (:md/sha256 "5688fc07853dd4369d07565f010106b2583db582b1226bee57bdfea541ec485d"))
+
+)

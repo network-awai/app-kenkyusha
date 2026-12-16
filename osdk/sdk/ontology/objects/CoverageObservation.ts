@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ResearchWork } from './ResearchWork.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,42 +16,48 @@ import type {
 
 export namespace CoverageObservation {
   export type PropertyKeys =
-    | 'coverageMetric'
-    | 'coverageValue'
+    | 'canonicalTargetId'
+    | 'coverageRatio'
     | 'createdAt'
+    | 'dataSourcesCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAboveThreshold'
-    | 'measuredAt'
-    | 'observationWindow'
+    | 'isAdequate'
+    | 'observedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
-  export interface Links {
-    readonly researchWorks: ResearchWork.ObjectSet;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoverageMetric'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coverageMetric: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CoverageValue'
+     *   display name: 'CoverageRatio'
      */
-    readonly coverageValue: $PropType['double'] | undefined;
+    readonly coverageRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DataSourcesCount'
+     */
+    readonly dataSourcesCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +85,27 @@ export namespace CoverageObservation {
     /**
      *   property status: active
      *
-     *   display name: 'IsAboveThreshold'
+     *   display name: 'IsAdequate'
      */
-    readonly isAboveThreshold: $PropType['boolean'] | undefined;
+    readonly isAdequate: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredAt'
+     *   display name: 'ObservedAt'
      */
-    readonly measuredAt: $PropType['timestamp'] | undefined;
+    readonly observedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationWindow'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly observationWindow: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +148,7 @@ export interface CoverageObservation extends $ObjectTypeDefinition {
     strictProps: CoverageObservation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CoverageObservation';
-    description: 'An observation tracking research coverage or reach metrics.';
+    description: 'An observation measuring the completeness and coverage of data collection or analysis within a research work.';
     displayName: 'Coverage Observation';
     icon: {
       type: 'blueprint';
@@ -146,14 +157,12 @@ export interface CoverageObservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      researchWorks: $ObjectMetadata.Link<ResearchWork, true>;
-    };
+    links: {};
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
@@ -161,21 +170,27 @@ export interface CoverageObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CoverageMetric'
+       *   display name: 'CanonicalTargetId'
        */
-      coverageMetric: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CoverageValue'
+       *   display name: 'CoverageRatio'
        */
-      coverageValue: $PropertyDef<'double', 'nullable', 'single'>;
+      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DataSourcesCount'
+       */
+      dataSourcesCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +218,27 @@ export interface CoverageObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAboveThreshold'
+       *   display name: 'IsAdequate'
        */
-      isAboveThreshold: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAdequate: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredAt'
+       *   display name: 'ObservedAt'
        */
-      measuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      observedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationWindow'
+       *   display name: 'OntologyVerificationState'
        */
-      observationWindow: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

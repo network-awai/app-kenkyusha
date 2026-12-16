@@ -3,8 +3,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EvidenceArtifact } from './EvidenceArtifact.js';
 import type { FundingObservation } from './FundingObservation.js';
+import type { ImpactClaim } from './ImpactClaim.js';
 import type { EventObservation } from './EventObservation.js';
-import type { CoverageObservation } from './CoverageObservation.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,33 +22,45 @@ import type {
 
 export namespace ResearchWork {
   export type PropertyKeys =
-    | 'abstractText'
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastUpdated'
-    | 'researchLoopIteration'
+    | 'methodology'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'researchPhase'
+    | 'startedAt'
     | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coverageObservation: $SingleLinkAccessor<CoverageObservation>;
-    readonly eventObservation: $SingleLinkAccessor<EventObservation>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly eventObservations: EventObservation.ObjectSet;
     readonly evidenceArtifacts: EvidenceArtifact.ObjectSet;
     readonly fundingObservations: FundingObservation.ObjectSet;
+    readonly impactClaims: ImpactClaim.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AbstractText'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly abstractText: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +100,33 @@ export namespace ResearchWork {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'Methodology'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly methodology: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResearchLoopIteration'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly researchLoopIteration: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResearchPhase'
+     */
+    readonly researchPhase: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +175,7 @@ export interface ResearchWork extends $ObjectTypeDefinition {
     strictProps: ResearchWork.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ResearchWork';
-    description: 'A unit of scholarly investigation tracked through the Kenkyusha research loop.';
+    description: 'A unit of scholarly investigation tracked through the Kenkyusha research loop, encompassing scope, methodology, and current phase.';
     displayName: 'Research Work';
     icon: {
       type: 'blueprint';
@@ -152,16 +184,18 @@ export interface ResearchWork extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coverageObservation: $ObjectMetadata.Link<CoverageObservation, false>;
-      eventObservation: $ObjectMetadata.Link<EventObservation, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      eventObservations: $ObjectMetadata.Link<EventObservation, true>;
       evidenceArtifacts: $ObjectMetadata.Link<EvidenceArtifact, true>;
       fundingObservations: $ObjectMetadata.Link<FundingObservation, true>;
+      impactClaims: $ObjectMetadata.Link<ImpactClaim, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,9 +204,15 @@ export interface ResearchWork extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AbstractText'
+       *   display name: 'CanonicalTargetId'
        */
-      abstractText: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +252,33 @@ export interface ResearchWork extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'Methodology'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      methodology: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResearchLoopIteration'
+       *   display name: 'OntologyVerificationState'
        */
-      researchLoopIteration: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResearchPhase'
+       */
+      researchPhase: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

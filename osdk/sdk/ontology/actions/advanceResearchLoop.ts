@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace advanceResearchLoop {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    abstractText: {
-      displayName: 'AbstractText';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    completedAt: {
+      displayName: 'CompletedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,17 +59,35 @@ export namespace advanceResearchLoop {
       nullable: true;
       type: 'boolean';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    methodology: {
+      displayName: 'Methodology';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    researchPhase: {
+      displayName: 'ResearchPhase';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    researchLoopIteration: {
-      displayName: 'ResearchLoopIteration';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     title: {
       displayName: 'Title';
@@ -86,10 +110,12 @@ export namespace advanceResearchLoop {
   };
 
   /**
-   * Increments the research loop iteration counter and updates the last modified timestamp.
+   * Transitions a research work to the next phase in the research loop (ideation → collection → analysis → publication).
    */
   export interface Params {
-    readonly abstractText: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,9 +129,15 @@ export namespace advanceResearchLoop {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly methodology: ActionParam.PrimitiveType<'string'>;
 
-    readonly researchLoopIteration: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly researchPhase: ActionParam.PrimitiveType<'string'>;
+
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly title: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +149,7 @@ export namespace advanceResearchLoop {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Increments the research loop iteration counter and updates the last modified timestamp.
+     * Transitions a research work to the next phase in the research loop (ideation → collection → analysis → publication).
      */
     applyAction<OP extends ApplyActionOptions>(
       args: advanceResearchLoop.Params,
@@ -132,21 +164,25 @@ export namespace advanceResearchLoop {
 }
 
 /**
- * Increments the research loop iteration counter and updates the last modified timestamp.
+ * Transitions a research work to the next phase in the research loop (ideation → collection → analysis → publication).
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} abstractText
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
- * @param {ActionParam.PrimitiveType<"integer">} researchLoopIteration
+ * @param {ActionParam.PrimitiveType<"string">} methodology
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} researchPhase
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
  * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +190,7 @@ export namespace advanceResearchLoop {
 export interface advanceResearchLoop extends ActionDefinition<advanceResearchLoop.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'advanceResearchLoop';
-    description: 'Increments the research loop iteration counter and updates the last modified timestamp.';
+    description: 'Transitions a research work to the next phase in the research loop (ideation → collection → analysis → publication).';
     displayName: 'Advance Research Loop';
     modifiedEntities: {
       ResearchWork: {

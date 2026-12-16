@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/app-kenkyusha under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,25 @@ export const objResearchWork = defineObject({
   apiName: "ResearchWork",
   displayName: "Research Work",
   pluralDisplayName: "Research Works",
-  description: "A unit of scholarly investigation tracked through the Kenkyusha research loop.",
+  description: "A unit of scholarly investigation tracked through the Kenkyusha research loop, encompassing scope, methodology, and current phase.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     title: str(),
-    abstractText: str(),
-    researchLoopIteration: int(),
+    researchPhase: str(),
+    methodology: str(),
+    startedAt: ts(),
+    completedAt: ts(),
     isActive: bool(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,21 +156,22 @@ export const objEvidenceArtifact = defineObject({
   apiName: "EvidenceArtifact",
   displayName: "Evidence Artifact",
   pluralDisplayName: "Evidence Artifacts",
-  description: "A verifiable evidence artifact (WASM, EDN, or CLJK) supporting a research claim.",
+  description: "A published evidence artifact (WASM, EDN, or JSON-LD) bound to a research work, carrying a validation digest and publication provenance.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    artifactType: str(),
-    publicationStatus: str(),
-    provenanceHash: str(),
-    isPublished: bool(),
+    artifactUri: str(),
     publishedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    artifactFormat: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,7 +181,7 @@ export const objFundingObservation = defineObject({
   apiName: "FundingObservation",
   displayName: "Funding Observation",
   pluralDisplayName: "Funding Observations",
-  description: "An observed funding event or allocation tied to research activity.",
+  description: "An observation record capturing funding events, allocations, and disbursements tied to a research work.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -140,13 +189,16 @@ export const objFundingObservation = defineObject({
     entityId: str(),
     fundingSource: str(),
     amount: dbl(),
-    currencyCode: str(),
-    isConfirmed: bool(),
+    currency: str(),
     observedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isConfirmed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,21 +208,24 @@ export const objImpactClaim = defineObject({
   apiName: "ImpactClaim",
   displayName: "Impact Claim",
   pluralDisplayName: "Impact Claims",
-  description: "A claim about the societal or scientific impact of research output.",
+  description: "A claim about the societal or scientific impact of a research work, subject to verification against evidence artifacts.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     claimStatement: str(),
-    confidenceScore: dbl(),
-    isVerified: bool(),
-    verificationTimestamp: ts(),
-    impactCategory: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    impactMetric: dbl(),
+    verificationStatus: str(),
+    claimedAt: ts(),
+    verifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,21 +235,23 @@ export const objEventObservation = defineObject({
   apiName: "EventObservation",
   displayName: "Event Observation",
   pluralDisplayName: "Event Observations",
-  description: "A recorded event in the Kenkyusha observation pipeline.",
+  description: "A captured event within the research loop lifecycle, used to trigger state transitions and audit trails.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     eventType: str(),
-    eventPayload: str(),
+    payloadDigest: str(),
+    occurredAt: ts(),
     isProcessed: bool(),
-    processedAt: ts(),
-    observationSource: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -204,28 +261,30 @@ export const objCoverageObservation = defineObject({
   apiName: "CoverageObservation",
   displayName: "Coverage Observation",
   pluralDisplayName: "Coverage Observations",
-  description: "An observation tracking research coverage or reach metrics.",
+  description: "An observation measuring the completeness and coverage of data collection or analysis within a research work.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    coverageMetric: str(),
-    coverageValue: dbl(),
-    isAboveThreshold: bool(),
-    measuredAt: ts(),
-    observationWindow: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    coverageRatio: dbl(),
+    dataSourcesCount: int(),
+    observedAt: ts(),
+    isAdequate: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkResearchWorkHasEvidence = defineLink({
-  apiName: "researchWorkHasEvidence",
+export const linkResearchWorkHasEvidenceArtifact = defineLink({
+  apiName: "researchWorkHasEvidenceArtifact",
   one: {
     object: objResearchWork,
     metadata: {
@@ -247,8 +306,8 @@ export const linkResearchWorkHasEvidence = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkResearchWorkHasFunding = defineLink({
-  apiName: "researchWorkHasFunding",
+export const linkResearchWorkHasFundingObservation = defineLink({
+  apiName: "researchWorkHasFundingObservation",
   one: {
     object: objResearchWork,
     metadata: {
@@ -270,14 +329,37 @@ export const linkResearchWorkHasFunding = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkEvidenceSupportsImpact = defineLink({
-  apiName: "evidenceSupportsImpact",
+export const linkResearchWorkHasImpactClaim = defineLink({
+  apiName: "researchWorkHasImpactClaim",
   one: {
-    object: objEvidenceArtifact,
+    object: objResearchWork,
     metadata: {
       apiName: "impactClaims",
       displayName: "impactClaims",
       pluralDisplayName: "impactClaims",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objImpactClaim,
+    metadata: {
+      apiName: "researchWork",
+      displayName: "researchWork",
+      pluralDisplayName: "researchWork",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkEvidenceArtifactSupportsImpactClaim = defineLink({
+  apiName: "evidenceArtifactSupportsImpactClaim",
+  one: {
+    object: objEvidenceArtifact,
+    metadata: {
+      apiName: "supportedImpactClaims",
+      displayName: "supportedImpactClaims",
+      pluralDisplayName: "supportedImpactClaims",
       visibility: "NORMAL",
     },
   },
@@ -293,63 +375,105 @@ export const linkEvidenceSupportsImpact = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkEventObservationCoversResearch = defineLink({
-  apiName: "eventObservationCoversResearch",
+export const linkResearchWorkHasEventObservation = defineLink({
+  apiName: "researchWorkHasEventObservation",
   one: {
-    object: objEventObservation,
+    object: objResearchWork,
     metadata: {
-      apiName: "researchWorks",
-      displayName: "researchWorks",
-      pluralDisplayName: "researchWorks",
+      apiName: "eventObservations",
+      displayName: "eventObservations",
+      pluralDisplayName: "eventObservations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objResearchWork,
+    object: objEventObservation,
     metadata: {
-      apiName: "eventObservation",
-      displayName: "eventObservation",
-      pluralDisplayName: "eventObservation",
+      apiName: "researchWork",
+      displayName: "researchWork",
+      pluralDisplayName: "researchWork",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCoverageObservationTracksWork = defineLink({
-  apiName: "coverageObservationTracksWork",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kenkyushaResearchEvidenceToRepositoryAnchor",
   one: {
-    object: objCoverageObservation,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "researchWorks",
-      displayName: "researchWorks",
-      pluralDisplayName: "researchWorks",
+      apiName: "kenkyushaResearchEvidenceGovernedRecords",
+      displayName: "kenkyushaResearchEvidenceGovernedRecords",
+      pluralDisplayName: "kenkyushaResearchEvidenceGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objResearchWork,
     metadata: {
-      apiName: "coverageObservation",
-      displayName: "coverageObservation",
-      pluralDisplayName: "coverageObservation",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kenkyushaResearchEvidenceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kenkyushaResearchEvidenceDomainItems",
+      displayName: "kenkyushaResearchEvidenceDomainItems",
+      pluralDisplayName: "kenkyushaResearchEvidenceDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objResearchWork,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionAdvanceResearchLoop = defineCreateObjectAction({
+  objectType: objResearchWork,
+  apiName: "advance-research-loop",
+  displayName: "Advance Research Loop",
+  description: "Transitions a research work to the next phase in the research loop (ideation → collection → analysis → publication).",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    title: reqStr(),
+    researchPhase: reqStr(),
+    methodology: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionPublishEvidenceArtifact = defineCreateObjectAction({
   objectType: objEvidenceArtifact,
   apiName: "publish-evidence-artifact",
   displayName: "Publish Evidence Artifact",
-  description: "Marks an evidence artifact as published and records the publication timestamp.",
+  description: "Publishes an evidence artifact with validation digest computation and egress policy enforcement.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    artifactType: reqStr(),
-    publicationStatus: reqStr(),
-    provenanceHash: reqStr(),
+    artifactUri: reqStr(),
+    publishedAt: reqTs(),
+    artifactFormat: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,13 +486,13 @@ export const actionConfirmFundingObservation = defineCreateObjectAction({
   objectType: objFundingObservation,
   apiName: "confirm-funding-observation",
   displayName: "Confirm Funding Observation",
-  description: "Confirms a funding observation and sets the confirmed flag to true.",
+  description: "Marks a funding observation as confirmed, locking the amount and currency for downstream impact analysis.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     fundingSource: reqStr(),
     amount: reqDbl(),
-    currencyCode: reqStr(),
+    currency: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,13 +505,13 @@ export const actionVerifyImpactClaim = defineCreateObjectAction({
   objectType: objImpactClaim,
   apiName: "verify-impact-claim",
   displayName: "Verify Impact Claim",
-  description: "Marks an impact claim as verified and records the verification timestamp.",
+  description: "Verifies an impact claim against linked evidence artifacts, updating verification status and timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     claimStatement: reqStr(),
-    confidenceScore: reqDbl(),
-    isVerified: reqBool(),
+    impactMetric: reqDbl(),
+    verificationStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -400,32 +524,13 @@ export const actionProcessEventObservation = defineCreateObjectAction({
   objectType: objEventObservation,
   apiName: "process-event-observation",
   displayName: "Process Event Observation",
-  description: "Marks an event observation as processed and records the processing timestamp.",
+  description: "Processes a captured event observation through the pipeline, triggering state transitions and audit logging.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     eventType: reqStr(),
-    eventPayload: reqStr(),
-    isProcessed: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAdvanceResearchLoop = defineCreateObjectAction({
-  objectType: objResearchWork,
-  apiName: "advance-research-loop",
-  displayName: "Advance Research Loop",
-  description: "Increments the research loop iteration counter and updates the last modified timestamp.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    title: reqStr(),
-    abstractText: reqStr(),
-    researchLoopIteration: reqInt(),
+    payloadDigest: reqStr(),
+    occurredAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
