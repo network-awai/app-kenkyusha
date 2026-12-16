@@ -17,24 +17,32 @@ import type {
 
 export namespace EventObservation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'eventPayload'
     | 'eventType'
     | 'executionMode'
     | 'governanceStatus'
     | 'isProcessed'
-    | 'observationSource'
-    | 'processedAt'
+    | 'occurredAt'
+    | 'ontologyVerificationState'
+    | 'payloadDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly researchWorks: ResearchWork.ObjectSet;
+    readonly researchWork: $SingleLinkAccessor<ResearchWork>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,12 +61,6 @@ export namespace EventObservation {
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EventPayload'
-     */
-    readonly eventPayload: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +88,27 @@ export namespace EventObservation {
     /**
      *   property status: active
      *
-     *   display name: 'ObservationSource'
+     *   display name: 'OccurredAt'
      */
-    readonly observationSource: $PropType['string'] | undefined;
+    readonly occurredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcessedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly processedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PayloadDigest'
+     */
+    readonly payloadDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface EventObservation extends $ObjectTypeDefinition {
     strictProps: EventObservation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EventObservation';
-    description: 'A recorded event in the Kenkyusha observation pipeline.';
+    description: 'A captured event within the research loop lifecycle, used to trigger state transitions and audit trails.';
     displayName: 'Event Observation';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface EventObservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      researchWorks: $ObjectMetadata.Link<ResearchWork, true>;
+      researchWork: $ObjectMetadata.Link<ResearchWork, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,12 +196,6 @@ export interface EventObservation extends $ObjectTypeDefinition {
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EventPayload'
-       */
-      eventPayload: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +223,27 @@ export interface EventObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ObservationSource'
+       *   display name: 'OccurredAt'
        */
-      observationSource: $PropertyDef<'string', 'nullable', 'single'>;
+      occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      processedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PayloadDigest'
+       */
+      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

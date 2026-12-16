@@ -18,8 +18,9 @@ import type {
 export namespace FundingObservation {
   export type PropertyKeys =
     | 'amount'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currencyCode'
+    | 'currency'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
@@ -27,6 +28,8 @@ export namespace FundingObservation {
     | 'governanceStatus'
     | 'isConfirmed'
     | 'observedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -44,15 +47,21 @@ export namespace FundingObservation {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CurrencyCode'
+     *   display name: 'Currency'
      */
-    readonly currencyCode: $PropType['string'] | undefined;
+    readonly currency: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -98,6 +107,18 @@ export namespace FundingObservation {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -137,7 +158,7 @@ export interface FundingObservation extends $ObjectTypeDefinition {
     strictProps: FundingObservation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FundingObservation';
-    description: 'An observed funding event or allocation tied to research activity.';
+    description: 'An observation record capturing funding events, allocations, and disbursements tied to a research work.';
     displayName: 'Funding Observation';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface FundingObservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       researchWork: $ObjectMetadata.Link<ResearchWork, false>;
@@ -167,15 +188,21 @@ export interface FundingObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CurrencyCode'
+       *   display name: 'Currency'
        */
-      currencyCode: $PropertyDef<'string', 'nullable', 'single'>;
+      currency: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,6 +245,18 @@ export interface FundingObservation extends $ObjectTypeDefinition {
        *   display name: 'ObservedAt'
        */
       observedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

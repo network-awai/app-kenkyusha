@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology network.awai.kenkyushaevidencegraph.ontology
+(ontology network.awai.kenkyusharesearchevidence.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "network-awai/app-kenkyusha")
-  (:iri-base "https://itonami.cloud/ns/kenkyusha-evidence-graph#")
+  (:iri-base "https://itonami.cloud/ns/kenkyusha-research-evidence#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :kenkyusha-evidence-graph/ResearchWork
+  (class :kenkyusha-research-evidence/ResearchWork
     (:extends [:kotoba/Resource])
-    (:implements [:kenkyusha-evidence-graph/DomainGovernedArtifact])
-    (:primary-key :kenkyusha-evidence-graph/entityId)
-    (:required [:kenkyusha-evidence-graph/entityId :kenkyusha-evidence-graph/title :kenkyusha-evidence-graph/abstractText :kenkyusha-evidence-graph/researchLoopIteration :kenkyusha-evidence-graph/isActive :kenkyusha-evidence-graph/lastUpdated])
-    (:invariant "provenanceHash must be non-empty and isPublished must be false until publishedAt is set.")
-    (:meaning "Ensures that every EvidenceArtifact carries a valid provenance hash before publication."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kenkyusha-research-evidence/entityId)
+    (:required [:kenkyusha-research-evidence/entityId :kenkyusha-research-evidence/title :kenkyusha-research-evidence/researchPhase :kenkyusha-research-evidence/methodology :kenkyusha-research-evidence/startedAt :kenkyusha-research-evidence/completedAt :kenkyusha-research-evidence/isActive])
+    (:invariant "A ResearchWork must transition through phases in strict order: ideation → collection → analysis → publication; no phase may be skipped or re")
+    (:meaning "governs the phase transitions of a research work through the Kenkyusha research loop"))
 
-  (class :kenkyusha-evidence-graph/EvidenceArtifact
+  (class :kenkyusha-research-evidence/EvidenceArtifact
     (:extends [:kotoba/Resource])
-    (:implements [:kenkyusha-evidence-graph/DomainGovernedArtifact])
-    (:primary-key :kenkyusha-evidence-graph/entityId)
-    (:required [:kenkyusha-evidence-graph/entityId :kenkyusha-evidence-graph/artifactType :kenkyusha-evidence-graph/publicationStatus :kenkyusha-evidence-graph/provenanceHash :kenkyusha-evidence-graph/isPublished :kenkyusha-evidence-graph/publishedAt])
-    (:invariant "isConfirmed can only be true when fundingSource is non-empty and amount is greater than zero.")
-    (:meaning "Guarantees that funding observations cannot be confirmed without a valid source."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kenkyusha-research-evidence/entityId)
+    (:required [:kenkyusha-research-evidence/entityId :kenkyusha-research-evidence/artifactUri :kenkyusha-research-evidence/publishedAt :kenkyusha-research-evidence/artifactFormat])
+    (:invariant "An EvidenceArtifact cannot be published unless its validationDigest is non-empty and its egressPermitted flag is consistent with the Green-C")
+    (:meaning "ensures that published evidence artifacts carry a valid SHA-256 validation digest and enforce egress policy"))
 
-  (class :kenkyusha-evidence-graph/FundingObservation
+  (class :kenkyusha-research-evidence/FundingObservation
     (:extends [:kotoba/Resource])
-    (:implements [:kenkyusha-evidence-graph/DomainGovernedArtifact])
-    (:primary-key :kenkyusha-evidence-graph/entityId)
-    (:required [:kenkyusha-evidence-graph/entityId :kenkyusha-evidence-graph/fundingSource :kenkyusha-evidence-graph/amount :kenkyusha-evidence-graph/currencyCode :kenkyusha-evidence-graph/isConfirmed :kenkyusha-evidence-graph/observedAt])
-    (:invariant "confidenceScore must be between 0.0 and 1.0 inclusive, and isVerified requires confidenceScore >= 0.8.")
-    (:meaning "Maintains confidence score bounds for impact claims."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kenkyusha-research-evidence/entityId)
+    (:required [:kenkyusha-research-evidence/entityId :kenkyusha-research-evidence/fundingSource :kenkyusha-research-evidence/amount :kenkyusha-research-evidence/currency :kenkyusha-research-evidence/observedAt :kenkyusha-research-evidence/isConfirmed])
+    (:invariant "An ImpactClaim cannot reach verified status unless at least one linked EvidenceArtifact exists and that artifact's executionMode permits VAL")
+    (:meaning "mediates the verification of impact claims against supporting evidence artifacts"))
 
-  (class :kenkyusha-evidence-graph/ImpactClaim
+  (class :kenkyusha-research-evidence/ImpactClaim
     (:extends [:kotoba/Resource])
-    (:implements [:kenkyusha-evidence-graph/DomainGovernedArtifact])
-    (:primary-key :kenkyusha-evidence-graph/entityId)
-    (:required [:kenkyusha-evidence-graph/entityId :kenkyusha-evidence-graph/claimStatement :kenkyusha-evidence-graph/confidenceScore :kenkyusha-evidence-graph/isVerified :kenkyusha-evidence-graph/verificationTimestamp :kenkyusha-evidence-graph/impactCategory])
-    (:invariant "researchLoopIteration must be a positive integer and can only increment, never decrement.")
-    (:meaning "Ensures research loop iterations only increase."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kenkyusha-research-evidence/entityId)
+    (:required [:kenkyusha-research-evidence/entityId :kenkyusha-research-evidence/claimStatement :kenkyusha-research-evidence/impactMetric :kenkyusha-research-evidence/verificationStatus :kenkyusha-research-evidence/claimedAt :kenkyusha-research-evidence/verifiedAt])
+    (:invariant "A FundingObservation must have a non-null amount greater than zero and a valid currency code before it can be confirmed; once confirmed, amo")
+    (:meaning "governs the confirmation lifecycle of funding observations tied to research works"))
 
-  (class :kenkyusha-evidence-graph/EventObservation
+  (class :kenkyusha-research-evidence/EventObservation
     (:extends [:kotoba/Resource])
-    (:implements [:kenkyusha-evidence-graph/DomainGovernedArtifact])
-    (:primary-key :kenkyusha-evidence-graph/entityId)
-    (:required [:kenkyusha-evidence-graph/entityId :kenkyusha-evidence-graph/eventType :kenkyusha-evidence-graph/eventPayload :kenkyusha-evidence-graph/isProcessed :kenkyusha-evidence-graph/processedAt :kenkyusha-evidence-graph/observationSource])
-    (:invariant "isProcessed must remain false until processedAt is null, and once true, processedAt must be non-null.")
-    (:meaning "Prevents double-processing of event observations."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kenkyusha-research-evidence/entityId)
+    (:required [:kenkyusha-research-evidence/entityId :kenkyusha-research-evidence/eventType :kenkyusha-research-evidence/payloadDigest :kenkyusha-research-evidence/occurredAt :kenkyusha-research-evidence/isProcessed])
+    (:invariant "An EventObservation must be processed at most once (isProcessed transitions from false to true); reprocessing a processed event must be reje")
+    (:meaning "ensures that event observations are processed exactly once and trigger appropriate state transitions"))
 
-  (class :kenkyusha-evidence-graph/CoverageObservation
+  (class :kenkyusha-research-evidence/CoverageObservation
     (:extends [:kotoba/Resource])
-    (:implements [:kenkyusha-evidence-graph/DomainGovernedArtifact])
-    (:primary-key :kenkyusha-evidence-graph/entityId)
-    (:required [:kenkyusha-evidence-graph/entityId :kenkyusha-evidence-graph/coverageMetric :kenkyusha-evidence-graph/coverageValue :kenkyusha-evidence-graph/isAboveThreshold :kenkyusha-evidence-graph/measuredAt :kenkyusha-evidence-graph/observationWindow])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kenkyusha-research-evidence/entityId)
+    (:required [:kenkyusha-research-evidence/entityId :kenkyusha-research-evidence/coverageRatio :kenkyusha-research-evidence/dataSourcesCount :kenkyusha-research-evidence/observedAt :kenkyusha-research-evidence/isAdequate])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An observation tracking research coverage or reach metrics."))
+    (:meaning "An observation measuring the completeness and coverage of data collection or analysis within a research work."))
 
-  (relation :kenkyusha-evidence-graph/researchWorkHasEvidence
-    (:from :kenkyusha-evidence-graph/ResearchWork)
-    (:to :kenkyusha-evidence-graph/EvidenceArtifact)
-    (:foreign-key :kenkyusha-evidence-graph/entityId))
+  (relation :kenkyusha-research-evidence/researchWorkHasEvidenceArtifact
+    (:from :kenkyusha-research-evidence/ResearchWork)
+    (:to :kenkyusha-research-evidence/EvidenceArtifact)
+    (:foreign-key :kenkyusha-research-evidence/entityId))
 
-  (relation :kenkyusha-evidence-graph/researchWorkHasFunding
-    (:from :kenkyusha-evidence-graph/ResearchWork)
-    (:to :kenkyusha-evidence-graph/FundingObservation)
-    (:foreign-key :kenkyusha-evidence-graph/entityId))
+  (relation :kenkyusha-research-evidence/researchWorkHasFundingObservation
+    (:from :kenkyusha-research-evidence/ResearchWork)
+    (:to :kenkyusha-research-evidence/FundingObservation)
+    (:foreign-key :kenkyusha-research-evidence/entityId))
 
-  (relation :kenkyusha-evidence-graph/evidenceSupportsImpact
-    (:from :kenkyusha-evidence-graph/EvidenceArtifact)
-    (:to :kenkyusha-evidence-graph/ImpactClaim)
-    (:foreign-key :kenkyusha-evidence-graph/entityId))
+  (relation :kenkyusha-research-evidence/researchWorkHasImpactClaim
+    (:from :kenkyusha-research-evidence/ResearchWork)
+    (:to :kenkyusha-research-evidence/ImpactClaim)
+    (:foreign-key :kenkyusha-research-evidence/entityId))
 
-  (relation :kenkyusha-evidence-graph/eventObservationCoversResearch
-    (:from :kenkyusha-evidence-graph/EventObservation)
-    (:to :kenkyusha-evidence-graph/ResearchWork)
-    (:foreign-key :kenkyusha-evidence-graph/entityId))
+  (relation :kenkyusha-research-evidence/evidenceArtifactSupportsImpactClaim
+    (:from :kenkyusha-research-evidence/EvidenceArtifact)
+    (:to :kenkyusha-research-evidence/ImpactClaim)
+    (:foreign-key :kenkyusha-research-evidence/entityId))
 
-  (relation :kenkyusha-evidence-graph/coverageObservationTracksWork
-    (:from :kenkyusha-evidence-graph/CoverageObservation)
-    (:to :kenkyusha-evidence-graph/ResearchWork)
-    (:foreign-key :kenkyusha-evidence-graph/entityId))
+  (relation :kenkyusha-research-evidence/researchWorkHasEventObservation
+    (:from :kenkyusha-research-evidence/ResearchWork)
+    (:to :kenkyusha-research-evidence/EventObservation)
+    (:foreign-key :kenkyusha-research-evidence/entityId))
 
-  (action :kenkyusha-evidence-graph/publish-evidence-artifact
-    (:target :kenkyusha-evidence-graph/EvidenceArtifact)
+  (cross-relation :kenkyusha-research-evidence/kenkyushaResearchEvidenceToRepositoryAnchor
+    (:from :kenkyusha-research-evidence/ResearchWork)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kenkyusha-research-evidence/repositoryAnchorId))
+
+  (cross-relation :kenkyusha-research-evidence/kenkyushaResearchEvidenceToCanonicalParent
+    (:from :kenkyusha-research-evidence/ResearchWork)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kenkyusha-research-evidence/canonicalTargetId))
+
+  (action :kenkyusha-research-evidence/advance-research-loop
+    (:target :kenkyusha-research-evidence/ResearchWork)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks an evidence artifact as published and records the publication timestamp."))
+    (:meaning "Transitions a research work to the next phase in the research loop (ideation → collection → analysis → publication)."))
 
-  (action :kenkyusha-evidence-graph/confirm-funding-observation
-    (:target :kenkyusha-evidence-graph/FundingObservation)
+  (action :kenkyusha-research-evidence/publish-evidence-artifact
+    (:target :kenkyusha-research-evidence/EvidenceArtifact)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Confirms a funding observation and sets the confirmed flag to true."))
+    (:meaning "Publishes an evidence artifact with validation digest computation and egress policy enforcement."))
 
-  (action :kenkyusha-evidence-graph/verify-impact-claim
-    (:target :kenkyusha-evidence-graph/ImpactClaim)
+  (action :kenkyusha-research-evidence/confirm-funding-observation
+    (:target :kenkyusha-research-evidence/FundingObservation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks an impact claim as verified and records the verification timestamp."))
+    (:meaning "Marks a funding observation as confirmed, locking the amount and currency for downstream impact analysis."))
 
-  (action :kenkyusha-evidence-graph/process-event-observation
-    (:target :kenkyusha-evidence-graph/EventObservation)
+  (action :kenkyusha-research-evidence/verify-impact-claim
+    (:target :kenkyusha-research-evidence/ImpactClaim)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks an event observation as processed and records the processing timestamp."))
+    (:meaning "Verifies an impact claim against linked evidence artifacts, updating verification status and timestamp."))
 
-  (action :kenkyusha-evidence-graph/advance-research-loop
-    (:target :kenkyusha-evidence-graph/ResearchWork)
+  (action :kenkyusha-research-evidence/process-event-observation
+    (:target :kenkyusha-research-evidence/EventObservation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Increments the research loop iteration counter and updates the last modified timestamp."))
+    (:meaning "Processes a captured event observation through the pipeline, triggering state transitions and audit logging."))
 
 )

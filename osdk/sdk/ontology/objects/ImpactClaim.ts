@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ResearchWork } from './ResearchWork.js';
 import type { EvidenceArtifact } from './EvidenceArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,36 +18,46 @@ import type {
 
 export namespace ImpactClaim {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'claimedAt'
     | 'claimStatement'
-    | 'confidenceScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'impactCategory'
-    | 'isVerified'
+    | 'impactMetric'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationTimestamp';
+    | 'verificationStatus'
+    | 'verifiedAt';
 
   export interface Links {
     readonly evidenceArtifact: $SingleLinkAccessor<EvidenceArtifact>;
+    readonly researchWork: $SingleLinkAccessor<ResearchWork>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClaimStatement'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly claimStatement: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'ClaimedAt'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly claimedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClaimStatement'
+     */
+    readonly claimStatement: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +91,21 @@ export namespace ImpactClaim {
     /**
      *   property status: active
      *
-     *   display name: 'ImpactCategory'
+     *   display name: 'ImpactMetric'
      */
-    readonly impactCategory: $PropType['string'] | undefined;
+    readonly impactMetric: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,9 +121,15 @@ export namespace ImpactClaim {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationTimestamp'
+     *   display name: 'VerificationStatus'
      */
-    readonly verificationTimestamp: $PropType['timestamp'] | undefined;
+    readonly verificationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +160,7 @@ export interface ImpactClaim extends $ObjectTypeDefinition {
     strictProps: ImpactClaim.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ImpactClaim';
-    description: 'A claim about the societal or scientific impact of research output.';
+    description: 'A claim about the societal or scientific impact of a research work, subject to verification against evidence artifacts.';
     displayName: 'Impact Claim';
     icon: {
       type: 'blueprint';
@@ -146,13 +169,14 @@ export interface ImpactClaim extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       evidenceArtifact: $ObjectMetadata.Link<EvidenceArtifact, false>;
+      researchWork: $ObjectMetadata.Link<ResearchWork, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +185,21 @@ export interface ImpactClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ClaimStatement'
+       *   display name: 'CanonicalTargetId'
        */
-      claimStatement: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'ClaimedAt'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      claimedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClaimStatement'
+       */
+      claimStatement: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +233,21 @@ export interface ImpactClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ImpactCategory'
+       *   display name: 'ImpactMetric'
        */
-      impactCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      impactMetric: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,9 +263,15 @@ export interface ImpactClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationTimestamp'
+       *   display name: 'VerificationStatus'
        */
-      verificationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.ImpactClaim';
     status: 'ACTIVE';

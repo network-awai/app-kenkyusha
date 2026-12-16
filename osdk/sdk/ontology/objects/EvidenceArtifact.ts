@@ -18,31 +18,44 @@ import type {
 
 export namespace EvidenceArtifact {
   export type PropertyKeys =
-    | 'artifactType'
+    | 'artifactFormat'
+    | 'artifactUri'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'provenanceHash'
-    | 'publicationStatus'
+    | 'ontologyVerificationState'
     | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly impactClaims: ImpactClaim.ObjectSet;
     readonly researchWork: $SingleLinkAccessor<ResearchWork>;
+    readonly supportedImpactClaims: ImpactClaim.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactType'
+     *   display name: 'ArtifactFormat'
      */
-    readonly artifactType: $PropType['string'] | undefined;
+    readonly artifactFormat: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArtifactUri'
+     */
+    readonly artifactUri: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +89,21 @@ export namespace EvidenceArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ProvenanceHash'
-     */
-    readonly provenanceHash: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PublicationStatus'
-     */
-    readonly publicationStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PublishedAt'
      */
     readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +146,7 @@ export interface EvidenceArtifact extends $ObjectTypeDefinition {
     strictProps: EvidenceArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EvidenceArtifact';
-    description: 'A verifiable evidence artifact (WASM, EDN, or CLJK) supporting a research claim.';
+    description: 'A published evidence artifact (WASM, EDN, or JSON-LD) bound to a research work, carrying a validation digest and publication provenance.';
     displayName: 'Evidence Artifact';
     icon: {
       type: 'blueprint';
@@ -148,14 +155,14 @@ export interface EvidenceArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      impactClaims: $ObjectMetadata.Link<ImpactClaim, true>;
       researchWork: $ObjectMetadata.Link<ResearchWork, false>;
+      supportedImpactClaims: $ObjectMetadata.Link<ImpactClaim, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +171,21 @@ export interface EvidenceArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactType'
+       *   display name: 'ArtifactFormat'
        */
-      artifactType: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtifactUri'
+       */
+      artifactUri: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +219,21 @@ export interface EvidenceArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'OntologyVerificationState'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ProvenanceHash'
-       */
-      provenanceHash: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PublicationStatus'
-       */
-      publicationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PublishedAt'
        */
       publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

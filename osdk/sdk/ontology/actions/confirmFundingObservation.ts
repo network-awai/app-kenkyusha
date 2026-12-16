@@ -17,14 +17,20 @@ export namespace confirmFundingObservation {
       nullable: false;
       type: 'double';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    currencyCode: {
-      displayName: 'CurrencyCode';
+    currency: {
+      displayName: 'Currency';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -71,6 +77,18 @@ export namespace confirmFundingObservation {
       nullable: true;
       type: 'timestamp';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -86,14 +104,16 @@ export namespace confirmFundingObservation {
   };
 
   /**
-   * Confirms a funding observation and sets the confirmed flag to true.
+   * Marks a funding observation as confirmed, locking the amount and currency for downstream impact analysis.
    */
   export interface Params {
     readonly amount: ActionParam.PrimitiveType<'double'>;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly currencyCode: ActionParam.PrimitiveType<'string'>;
+    readonly currency: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,6 +129,10 @@ export namespace confirmFundingObservation {
 
     readonly observedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
@@ -117,7 +141,7 @@ export namespace confirmFundingObservation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Confirms a funding observation and sets the confirmed flag to true.
+     * Marks a funding observation as confirmed, locking the amount and currency for downstream impact analysis.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: confirmFundingObservation.Params,
@@ -132,15 +156,16 @@ export namespace confirmFundingObservation {
 }
 
 /**
- * Confirms a funding observation and sets the confirmed flag to true.
+ * Marks a funding observation as confirmed, locking the amount and currency for downstream impact analysis.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"double">} amount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} currencyCode
+ * @param {ActionParam.PrimitiveType<"string">} currency
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
@@ -148,13 +173,15 @@ export namespace confirmFundingObservation {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isConfirmed]
  * @param {ActionParam.PrimitiveType<"timestamp">} [observedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface confirmFundingObservation extends ActionDefinition<confirmFundingObservation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'confirmFundingObservation';
-    description: 'Confirms a funding observation and sets the confirmed flag to true.';
+    description: 'Marks a funding observation as confirmed, locking the amount and currency for downstream impact analysis.';
     displayName: 'Confirm Funding Observation';
     modifiedEntities: {
       FundingObservation: {

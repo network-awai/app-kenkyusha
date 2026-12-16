@@ -2,7 +2,7 @@
   "actionTypes": {
     "advance-research-loop": {
       "apiName": "advance-research-loop",
-      "description": "Increments the research loop iteration counter and updates the last modified timestamp.",
+      "description": "Transitions a research work to the next phase in the research loop (ideation → collection → analysis → publication).",
       "displayName": "Advance Research Loop",
       "operations": [
         {
@@ -11,13 +11,22 @@
         }
       ],
       "parameters": {
-        "abstractText": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AbstractText",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -118,22 +127,49 @@
           "required": false,
           "typeClasses": []
         },
-        "lastUpdated": {
+        "methodology": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Methodology",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "researchPhase": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ResearchPhase",
+          "required": true,
+          "typeClasses": []
+        },
+        "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "StartedAt",
           "required": false,
-          "typeClasses": []
-        },
-        "researchLoopIteration": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ResearchLoopIteration",
-          "required": true,
           "typeClasses": []
         },
         "title": {
@@ -169,7 +205,7 @@
     },
     "confirm-funding-observation": {
       "apiName": "confirm-funding-observation",
-      "description": "Confirms a funding observation and sets the confirmed flag to true.",
+      "description": "Marks a funding observation as confirmed, locking the amount and currency for downstream impact analysis.",
       "displayName": "Confirm Funding Observation",
       "operations": [
         {
@@ -187,6 +223,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -196,12 +241,12 @@
           "required": true,
           "typeClasses": []
         },
-        "currencyCode": {
+        "currency": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CurrencyCode",
+          "displayName": "Currency",
           "required": true,
           "typeClasses": []
         },
@@ -312,6 +357,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -336,7 +399,7 @@
     },
     "process-event-observation": {
       "apiName": "process-event-observation",
-      "description": "Marks an event observation as processed and records the processing timestamp.",
+      "description": "Processes a captured event observation through the pipeline, triggering state transitions and audit logging.",
       "displayName": "Process Event Observation",
       "operations": [
         {
@@ -345,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -369,15 +441,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "eventPayload": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EventPayload",
           "required": true,
           "typeClasses": []
         },
@@ -458,24 +521,42 @@
           },
           "description": "",
           "displayName": "IsProcessed",
-          "required": true,
-          "typeClasses": []
-        },
-        "observationSource": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ObservationSource",
           "required": false,
           "typeClasses": []
         },
-        "processedAt": {
+        "occurredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ProcessedAt",
+          "displayName": "OccurredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "payloadDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PayloadDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +584,7 @@
     },
     "publish-evidence-artifact": {
       "apiName": "publish-evidence-artifact",
-      "description": "Marks an evidence artifact as published and records the publication timestamp.",
+      "description": "Publishes an evidence artifact with validation digest computation and egress policy enforcement.",
       "displayName": "Publish Evidence Artifact",
       "operations": [
         {
@@ -512,13 +593,31 @@
         }
       ],
       "parameters": {
-        "artifactType": {
+        "artifactFormat": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactType",
+          "displayName": "ArtifactFormat",
           "required": true,
+          "typeClasses": []
+        },
+        "artifactUri": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactUri",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -610,31 +709,13 @@
             }
           }
         },
-        "isPublished": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsPublished",
+          "displayName": "OntologyVerificationState",
           "required": false,
-          "typeClasses": []
-        },
-        "provenanceHash": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProvenanceHash",
-          "required": true,
-          "typeClasses": []
-        },
-        "publicationStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PublicationStatus",
-          "required": true,
           "typeClasses": []
         },
         "publishedAt": {
@@ -643,6 +724,15 @@
           },
           "description": "",
           "displayName": "PublishedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -670,7 +760,7 @@
     },
     "verify-impact-claim": {
       "apiName": "verify-impact-claim",
-      "description": "Marks an impact claim as verified and records the verification timestamp.",
+      "description": "Verifies an impact claim against linked evidence artifacts, updating verification status and timestamp.",
       "displayName": "Verify Impact Claim",
       "operations": [
         {
@@ -679,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "claimStatement": {
           "dataType": {
             "type": "string"
@@ -688,13 +787,13 @@
           "required": true,
           "typeClasses": []
         },
-        "confidenceScore": {
+        "claimedAt": {
           "dataType": {
-            "type": "double"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "ConfidenceScore",
-          "required": true,
+          "displayName": "ClaimedAt",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -786,22 +885,31 @@
             }
           }
         },
-        "impactCategory": {
+        "impactMetric": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ImpactMetric",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ImpactCategory",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "isVerified": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsVerified",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -822,12 +930,21 @@
           "required": true,
           "typeClasses": []
         },
-        "verificationTimestamp": {
+        "verificationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VerificationStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "verifiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "VerificationTimestamp",
+          "displayName": "VerifiedAt",
           "required": false,
           "typeClasses": []
         }
@@ -838,138 +955,121 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/app-kenkyusha under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CoverageObservation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [
-        {
-          "apiName": "researchWorks",
-          "cardinality": "MANY",
-          "displayName": "researchWorks",
-          "linkTypeRid": "ri.CoverageObservation.coverage-observation-tracks-work.ResearchWork",
-          "objectTypeApiName": "ResearchWork",
-          "status": "ACTIVE"
-        }
-      ],
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
         "apiName": "CoverageObservation",
         "datasources": [],
-        "description": "An observation tracking research coverage or reach metrics.",
+        "description": "An observation measuring the completeness and coverage of data collection or analysis within a research work.",
         "displayName": "Coverage Observation",
         "icon": {
           "color": "#2D72D2",
@@ -979,24 +1079,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "coverageMetric": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CoverageMetric",
-            "rid": "ri.CoverageObservation.coverageMetric",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoverageObservation.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "coverageValue": {
+          "coverageRatio": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CoverageValue",
-            "rid": "ri.CoverageObservation.coverageValue",
+            "displayName": "CoverageRatio",
+            "rid": "ri.CoverageObservation.coverageRatio",
             "status": {
               "type": "active"
             },
@@ -1009,6 +1109,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CoverageObservation.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dataSourcesCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DataSourcesCount",
+            "rid": "ri.CoverageObservation.dataSourcesCount",
             "status": {
               "type": "active"
             },
@@ -1063,36 +1175,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAboveThreshold": {
+          "isAdequate": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsAboveThreshold",
-            "rid": "ri.CoverageObservation.isAboveThreshold",
+            "displayName": "IsAdequate",
+            "rid": "ri.CoverageObservation.isAdequate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "measuredAt": {
+          "observedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "MeasuredAt",
-            "rid": "ri.CoverageObservation.measuredAt",
+            "displayName": "ObservedAt",
+            "rid": "ri.CoverageObservation.observedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observationWindow": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ObservationWindow",
-            "rid": "ri.CoverageObservation.observationWindow",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoverageObservation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoverageObservation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1133,7 +1257,7 @@
     "EventObservation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1142,10 +1266,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "researchWorks",
-          "cardinality": "MANY",
-          "displayName": "researchWorks",
-          "linkTypeRid": "ri.EventObservation.event-observation-covers-research.ResearchWork",
+          "apiName": "researchWork",
+          "cardinality": "ONE",
+          "displayName": "researchWork",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ResearchWork.research-work-has-event-observation.EventObservation",
           "objectTypeApiName": "ResearchWork",
           "status": "ACTIVE"
         }
@@ -1154,7 +1279,7 @@
         "aliases": [],
         "apiName": "EventObservation",
         "datasources": [],
-        "description": "A recorded event in the Kenkyusha observation pipeline.",
+        "description": "A captured event within the research loop lifecycle, used to trigger state transitions and audit trails.",
         "displayName": "Event Observation",
         "icon": {
           "color": "#2D72D2",
@@ -1164,6 +1289,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EventObservation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1194,18 +1331,6 @@
             },
             "displayName": "EntityId",
             "rid": "ri.EventObservation.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "eventPayload": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EventPayload",
-            "rid": "ri.EventObservation.eventPayload",
             "status": {
               "type": "active"
             },
@@ -1260,24 +1385,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observationSource": {
+          "occurredAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "ObservationSource",
-            "rid": "ri.EventObservation.observationSource",
+            "displayName": "OccurredAt",
+            "rid": "ri.EventObservation.occurredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "processedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ProcessedAt",
-            "rid": "ri.EventObservation.processedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EventObservation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "payloadDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PayloadDigest",
+            "rid": "ri.EventObservation.payloadDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EventObservation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1318,7 +1467,7 @@
     "EvidenceArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1331,15 +1480,15 @@
           "cardinality": "ONE",
           "displayName": "researchWork",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ResearchWork.research-work-has-evidence.EvidenceArtifact",
+          "linkTypeRid": "ri.ResearchWork.research-work-has-evidence-artifact.EvidenceArtifact",
           "objectTypeApiName": "ResearchWork",
           "status": "ACTIVE"
         },
         {
-          "apiName": "impactClaims",
+          "apiName": "supportedImpactClaims",
           "cardinality": "MANY",
-          "displayName": "impactClaims",
-          "linkTypeRid": "ri.EvidenceArtifact.evidence-supports-impact.ImpactClaim",
+          "displayName": "supportedImpactClaims",
+          "linkTypeRid": "ri.EvidenceArtifact.evidence-artifact-supports-impact-claim.ImpactClaim",
           "objectTypeApiName": "ImpactClaim",
           "status": "ACTIVE"
         }
@@ -1348,7 +1497,7 @@
         "aliases": [],
         "apiName": "EvidenceArtifact",
         "datasources": [],
-        "description": "A verifiable evidence artifact (WASM, EDN, or CLJK) supporting a research claim.",
+        "description": "A published evidence artifact (WASM, EDN, or JSON-LD) bound to a research work, carrying a validation digest and publication provenance.",
         "displayName": "Evidence Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1358,12 +1507,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "artifactType": {
+          "artifactFormat": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactType",
-            "rid": "ri.EvidenceArtifact.artifactType",
+            "displayName": "ArtifactFormat",
+            "rid": "ri.EvidenceArtifact.artifactFormat",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "artifactUri": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactUri",
+            "rid": "ri.EvidenceArtifact.artifactUri",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EvidenceArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1430,36 +1603,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsPublished",
-            "rid": "ri.EvidenceArtifact.isPublished",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "provenanceHash": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProvenanceHash",
-            "rid": "ri.EvidenceArtifact.provenanceHash",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "publicationStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PublicationStatus",
-            "rid": "ri.EvidenceArtifact.publicationStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EvidenceArtifact.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1472,6 +1621,18 @@
             },
             "displayName": "PublishedAt",
             "rid": "ri.EvidenceArtifact.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EvidenceArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1512,7 +1673,7 @@
     "FundingObservation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1525,7 +1686,7 @@
           "cardinality": "ONE",
           "displayName": "researchWork",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ResearchWork.research-work-has-funding.FundingObservation",
+          "linkTypeRid": "ri.ResearchWork.research-work-has-funding-observation.FundingObservation",
           "objectTypeApiName": "ResearchWork",
           "status": "ACTIVE"
         }
@@ -1534,7 +1695,7 @@
         "aliases": [],
         "apiName": "FundingObservation",
         "datasources": [],
-        "description": "An observed funding event or allocation tied to research activity.",
+        "description": "An observation record capturing funding events, allocations, and disbursements tied to a research work.",
         "displayName": "Funding Observation",
         "icon": {
           "color": "#2D72D2",
@@ -1556,6 +1717,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FundingObservation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1568,12 +1741,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currencyCode": {
+          "currency": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CurrencyCode",
-            "rid": "ri.FundingObservation.currencyCode",
+            "displayName": "Currency",
+            "rid": "ri.FundingObservation.currency",
             "status": {
               "type": "active"
             },
@@ -1664,6 +1837,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FundingObservation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FundingObservation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1698,7 +1895,7 @@
     "ImpactClaim": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1707,11 +1904,20 @@
       },
       "linkTypes": [
         {
+          "apiName": "researchWork",
+          "cardinality": "ONE",
+          "displayName": "researchWork",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ResearchWork.research-work-has-impact-claim.ImpactClaim",
+          "objectTypeApiName": "ResearchWork",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "evidenceArtifact",
           "cardinality": "ONE",
           "displayName": "evidenceArtifact",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EvidenceArtifact.evidence-supports-impact.ImpactClaim",
+          "linkTypeRid": "ri.EvidenceArtifact.evidence-artifact-supports-impact-claim.ImpactClaim",
           "objectTypeApiName": "EvidenceArtifact",
           "status": "ACTIVE"
         }
@@ -1720,7 +1926,7 @@
         "aliases": [],
         "apiName": "ImpactClaim",
         "datasources": [],
-        "description": "A claim about the societal or scientific impact of research output.",
+        "description": "A claim about the societal or scientific impact of a research work, subject to verification against evidence artifacts.",
         "displayName": "Impact Claim",
         "icon": {
           "color": "#2D72D2",
@@ -1730,6 +1936,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ImpactClaim.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "claimStatement": {
             "dataType": {
               "type": "string"
@@ -1742,12 +1960,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "confidenceScore": {
+          "claimedAt": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "ConfidenceScore",
-            "rid": "ri.ImpactClaim.confidenceScore",
+            "displayName": "ClaimedAt",
+            "rid": "ri.ImpactClaim.claimedAt",
             "status": {
               "type": "active"
             },
@@ -1814,24 +2032,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "impactCategory": {
+          "impactMetric": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "ImpactCategory",
-            "rid": "ri.ImpactClaim.impactCategory",
+            "displayName": "ImpactMetric",
+            "rid": "ri.ImpactClaim.impactMetric",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.ImpactClaim.isVerified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ImpactClaim.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ImpactClaim.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1862,12 +2092,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "verificationTimestamp": {
+          "verificationStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VerificationStatus",
+            "rid": "ri.ImpactClaim.verificationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "VerificationTimestamp",
-            "rid": "ri.ImpactClaim.verificationTimestamp",
+            "displayName": "VerifiedAt",
+            "rid": "ri.ImpactClaim.verifiedAt",
             "status": {
               "type": "active"
             },
@@ -1884,7 +2126,7 @@
     "ResearchWork": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1896,7 +2138,7 @@
           "apiName": "evidenceArtifacts",
           "cardinality": "MANY",
           "displayName": "evidenceArtifacts",
-          "linkTypeRid": "ri.ResearchWork.research-work-has-evidence.EvidenceArtifact",
+          "linkTypeRid": "ri.ResearchWork.research-work-has-evidence-artifact.EvidenceArtifact",
           "objectTypeApiName": "EvidenceArtifact",
           "status": "ACTIVE"
         },
@@ -1904,26 +2146,42 @@
           "apiName": "fundingObservations",
           "cardinality": "MANY",
           "displayName": "fundingObservations",
-          "linkTypeRid": "ri.ResearchWork.research-work-has-funding.FundingObservation",
+          "linkTypeRid": "ri.ResearchWork.research-work-has-funding-observation.FundingObservation",
           "objectTypeApiName": "FundingObservation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "eventObservation",
-          "cardinality": "ONE",
-          "displayName": "eventObservation",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EventObservation.event-observation-covers-research.ResearchWork",
+          "apiName": "impactClaims",
+          "cardinality": "MANY",
+          "displayName": "impactClaims",
+          "linkTypeRid": "ri.ResearchWork.research-work-has-impact-claim.ImpactClaim",
+          "objectTypeApiName": "ImpactClaim",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "eventObservations",
+          "cardinality": "MANY",
+          "displayName": "eventObservations",
+          "linkTypeRid": "ri.ResearchWork.research-work-has-event-observation.EventObservation",
           "objectTypeApiName": "EventObservation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "coverageObservation",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "coverageObservation",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CoverageObservation.coverage-observation-tracks-work.ResearchWork",
-          "objectTypeApiName": "CoverageObservation",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kenkyusha-research-evidence-to-repository-anchor.ResearchWork",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kenkyusha-research-evidence-to-canonical-parent.ResearchWork",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1931,7 +2189,7 @@
         "aliases": [],
         "apiName": "ResearchWork",
         "datasources": [],
-        "description": "A unit of scholarly investigation tracked through the Kenkyusha research loop.",
+        "description": "A unit of scholarly investigation tracked through the Kenkyusha research loop, encompassing scope, methodology, and current phase.",
         "displayName": "Research Work",
         "icon": {
           "color": "#2D72D2",
@@ -1941,12 +2199,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "abstractText": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AbstractText",
-            "rid": "ri.ResearchWork.abstractText",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResearchWork.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.ResearchWork.completedAt",
             "status": {
               "type": "active"
             },
@@ -2025,24 +2295,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "methodology": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.ResearchWork.lastUpdated",
+            "displayName": "Methodology",
+            "rid": "ri.ResearchWork.methodology",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "researchLoopIteration": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ResearchLoopIteration",
-            "rid": "ri.ResearchWork.researchLoopIteration",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResearchWork.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResearchWork.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "researchPhase": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ResearchPhase",
+            "rid": "ri.ResearchWork.researchPhase",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.ResearchWork.startedAt",
             "status": {
               "type": "active"
             },
@@ -2091,54 +2397,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kenkyushaResearchEvidenceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kenkyushaResearchEvidenceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kenkyusha-research-evidence-to-repository-anchor.ResearchWork",
+          "objectTypeApiName": "ResearchWork",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kenkyushaResearchEvidenceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kenkyushaResearchEvidenceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kenkyusha-research-evidence-to-canonical-parent.ResearchWork",
+          "objectTypeApiName": "ResearchWork",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiAppKenkyusha",
-    "description": "Ontology for tracking research evidence, funding observations, and impact claims within the Kenkyusha research loop pipeline.",
-    "displayName": "Kenkyusha Evidence Graph",
+    "description": "Governed ontology for research work lifecycle, evidence artifact publication, funding observation, impact claim verification, and event tracking within the Kenkyusha research loop.",
+    "displayName": "Kenkyusha Research Evidence Ontology",
     "rid": "ri.ontology.main.ontology.network-awai-app-kenkyusha-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
